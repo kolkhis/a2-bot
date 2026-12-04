@@ -74,13 +74,3 @@ class Bot(commands.Bot):
                         inline=False)
         await channel.send(embed=embed)
 
-        # cursor = self.db.cursor()
-        # cursor.execute(
-        #     """
-        #     DELETE FROM users
-        #     WHERE user_id = ?
-        #     """,
-        #     (member.id,)
-        # )
-        # self.db.commit()
-
