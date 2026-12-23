@@ -46,13 +46,13 @@ class WWM(commands.GroupCog, name="wwm"):
         self.init_db()
 
     def init_db(self):
-        """create table for WWM user info"""
+        """create table for A2 user info"""
         cursor = self.bot.db.cursor()
         cursor.execute(profile_schema)
         self.bot.db.commit()
         # make sure all columns exist in case the schema is updated with new fields
         for col in FIELD_NAMES.values():
-            self.ensure_column_exists("wwm_profiles", col, "TEXT")
+            self.ensure_column_exists("a2_profiles", col, "TEXT")
 
     def ensure_column_exists(self, table_name: str, column_name: str, column_type: str):
         """add a column to a table if it doesn't already exist"""
@@ -69,7 +69,7 @@ class WWM(commands.GroupCog, name="wwm"):
         cursor.execute(
             """
             SELECT *
-            FROM wwm_profiles
+            FROM a2_profiles
             WHERE user_id = ?
             """,
             (user_id,),
@@ -83,7 +83,7 @@ class WWM(commands.GroupCog, name="wwm"):
         cursor = self.bot.db.cursor()
         cursor.execute(
             f"""
-            INSERT INTO wwm_profiles (user_id, {field}, updated_at)
+            INSERT INTO a2_profiles (user_id, {field}, updated_at)
             VALUES (?, ?, ?)
             ON CONFLICT(user_id) DO UPDATE
                 SET
@@ -99,7 +99,7 @@ class WWM(commands.GroupCog, name="wwm"):
         cursor = self.bot.db.cursor()
         cursor.execute(
             """
-            INSERT INTO wwm_profiles (user_id, uid, updated_at)
+            INSERT INTO a2_profiles (user_id, uid, updated_at)
             VALUES (?, ?, ?)
             ON CONFLICT(user_id) DO UPDATE
                 SET
@@ -115,7 +115,7 @@ class WWM(commands.GroupCog, name="wwm"):
         cursor = self.bot.db.cursor()
         cursor.execute(
             """
-            INSERT INTO wwm_profiles (user_id, name, updated_at)
+            INSERT INTO a2_profiles (user_id, name, updated_at)
             VALUES (?, ?, ?)
             ON CONFLICT(user_id) DO UPDATE
                 SET
@@ -131,7 +131,7 @@ class WWM(commands.GroupCog, name="wwm"):
         cursor = self.bot.db.cursor()
         cursor.execute(
             """
-            INSERT INTO wwm_profiles (user_id, build, updated_at)
+            INSERT INTO a2_profiles (user_id, build, updated_at)
             VALUES (?, ?, ?)
             ON CONFLICT(user_id) DO UPDATE
                 SET
@@ -147,7 +147,7 @@ class WWM(commands.GroupCog, name="wwm"):
         cursor = self.bot.db.cursor()
         cursor.execute(
             """
-            INSERT INTO wwm_profiles (user_id, dps, updated_at)
+            INSERT INTO a2_profiles (user_id, dps, updated_at)
             VALUES (?, ?, ?)
             ON CONFLICT(user_id) DO UPDATE
                 SET
@@ -163,7 +163,7 @@ class WWM(commands.GroupCog, name="wwm"):
         cursor = self.bot.db.cursor()
         cursor.execute(
             """
-            INSERT INTO wwm_profiles (user_id, mythic_rank, updated_at)
+            INSERT INTO a2_profiles (user_id, mythic_rank, updated_at)
             VALUES (?, ?, ?)
             ON CONFLICT(user_id) DO UPDATE
                 SET
@@ -206,7 +206,7 @@ class WWM(commands.GroupCog, name="wwm"):
         cursor = self.bot.db.cursor()
         cursor.execute(
             """
-            DELETE FROM wwm_profiles
+            DELETE FROM a2_profiles
             WHERE user_id = ?
             """,
             (user_id,),
@@ -359,7 +359,7 @@ class WWMBuildSelect(discord.ui.Select):
                 value=build,
                 description=role,
             )
-            for build, role in WWM_BUILD_OPTIONS.items()
+            for build, role in A2_CLASS_OPTIONS.items()
         ]
 
         super().__init__(
