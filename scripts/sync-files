@@ -1,11 +1,24 @@
 #!/bin/bash
-# Script to sync files from local machine to a remote server using rsync.
+# Script to sync python project files from local machine to a remote server using rsync.
 # Must be run from the root of the project directory.
 
 declare -r TARGET_SERVER="192.168.4.40"
+declare -r DEST_DIR="/home/kolkhis/a2-bot"
 
 if [[ "${PWD##*/}" == *"/scripts"* ]]; then
-  printf "Please run this script from the root of the project directory.\n"
-  exit 1
+    printf "Please run this script from the root of the project directory.\n"
+    exit 1
 fi
+
+if ! \
+    rsync -avz \
+        --delete \
+        --exclude 'venv/' \
+        --exclude '.git/' \
+        ./ "${TARGET_SERVER}:${DEST_DIR}"
+then
+    printf >&2 'ERROR: Failed to sync files to remote server.\n'
+    exit 1
+fi
+
 
