@@ -21,6 +21,11 @@ class Bot(commands.Bot):
 
     async def on_ready(self) -> None:
         log.info(f"Logged in as {self.user} (ID: {self.user.id if self.user else '?'})")
+        channel = await self.get_text_channel(BOT_ADMIN_CHANNEL_ID)
+        if channel is None:
+            sys.stderr.write(f"\x1b[31m[ERROR]:\x1b[0m Bot Admin channel with ID {BOT_ADMIN_CHANNEL_ID} not found. Cannot log member leave.\n")
+            return
+        await channel.send(f"Bot has come online. Ready to receive commands. Logged in as {self.user} (ID: {self.user.id if self.user else '?'})")
 
     async def on_member_join(self, member: discord.Member) -> None:
         """Bot event handler, add user stats when they join the guild."""
