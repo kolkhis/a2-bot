@@ -74,3 +74,14 @@ class Bot(commands.Bot):
                         inline=False)
         await channel.send(embed=embed)
 
+    async def get_text_channel(self, channel_id: int) -> discord.TextChannel | None:
+        """Get a channel by ID, first checking the cache, then fetching from the API if not found."""
+        c = self.get_channel(channel_id)
+        if c is None:
+            try:
+                c = await self.fetch_channel(channel_id)
+            except discord.DiscordException:
+                sys.stderr.write(f"\x1b[31m[ERROR]:\x1b[0m Channel with ID {channel_id} not found.\n")
+                return None
+        return c
+
