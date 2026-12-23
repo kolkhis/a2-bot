@@ -1,0 +1,11 @@
+#!/bin/bash
+# Script to sync files from local machine to a remote server using rsync.
+# Must be run from the root of the project directory.
+
+declare -r TARGET_SERVER="192.168.4.40"
+
+if [[ "${PWD##*/}" == *"/scripts"* ]]; then
+  printf "Please run this script from the root of the project directory.\n"
+  exit 1
+fi
+
