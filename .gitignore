@@ -1,0 +1,5 @@
+venv/
+logs/
+ignore.md
+*.db
+__pycache__
