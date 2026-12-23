@@ -25,13 +25,10 @@ class Bot(commands.Bot):
     async def on_member_join(self, member: discord.Member) -> None:
         """Bot event handler, add user stats when they join the guild."""
         print(f"Member {member} has joined the server.")
-        channel = self.get_channel(BOT_ADMIN_CHANNEL_ID)
+        channel = await self.get_text_channel(BOT_ADMIN_CHANNEL_ID)
         if channel is None:
-            try:
-                channel = await self.fetch_channel(BOT_ADMIN_CHANNEL_ID)
-            except discord.DiscordException:
-                sys.stderr.write(f"\x1b[31m[ERROR]:\x1b[0m Bot Admin channel with ID {BOT_ADMIN_CHANNEL_ID} not found. Cannot log member join.\n")
-                return
+            sys.stderr.write(f"\x1b[31m[ERROR]:\x1b[0m Bot Admin channel with ID {BOT_ADMIN_CHANNEL_ID} not found. Cannot log member leave.\n")
+            return
         embed = discord.Embed(
             title=f"Member Joined Server",
             description=f"{member.name} has joined the server.",
@@ -51,13 +48,10 @@ class Bot(commands.Bot):
     async def on_member_remove(self, member: discord.Member) -> None:
         """Bot event handler, remove user stats when they leave the guild."""
         print(f"Member {member} has left the server, removing their stats from the database.")
-        channel = self.get_channel(BOT_ADMIN_CHANNEL_ID)
+        channel = await self.get_text_channel(BOT_ADMIN_CHANNEL_ID)
         if channel is None:
-            try:
-                channel = await self.fetch_channel(BOT_ADMIN_CHANNEL_ID)
-            except discord.DiscordException:
-                sys.stderr.write(f"\x1b[31m[ERROR]:\x1b[0m Bot Admin channel with ID {BOT_ADMIN_CHANNEL_ID} not found. Cannot log member removal.\n")
-                return
+            sys.stderr.write(f"\x1b[31m[ERROR]:\x1b[0m Bot Admin channel with ID {BOT_ADMIN_CHANNEL_ID} not found. Cannot log member leave.\n")
+            return
         embed = discord.Embed(
             title=f"Member Left Server",
             description=f"{member.name} has left the server.",
